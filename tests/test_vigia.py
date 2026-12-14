@@ -159,6 +159,31 @@ class TestChecksLocal(unittest.TestCase):
             self.assertEqual("ok", checks.run({"type": "file_age", "path": d, "pattern": "*.bak"}).status)
 
 
+class TestWizard(unittest.TestCase):
+    def test_wizard_generates_valid_config(self):
+        from unittest import mock
+
+        from vigia.config import load
+        from vigia.setup_wizard import run_wizard
+
+        answers = iter(["", "", "", "contraseña-larga-123", "contraseña-larga-123", "data",
+                        "1", "DC01", "10.10.20.10", "389",
+                        "3", "Sede", "https://sede.ejemplo.es", "", "s",
+                        "4", "Copia nocturna", "26",
+                        "6", "0", "4", "s"])
+        fake_input = lambda *_: next(answers)  # noqa: E731
+        with tempfile.TemporaryDirectory() as d, mock.patch("builtins.input", fake_input), \
+                mock.patch("vigia.setup_wizard.getpass.getpass", fake_input), \
+                mock.patch("sys.stdout", new_callable=lambda: open(os.devnull, "w")):
+            path = os.path.join(d, "config.json")
+            run_wizard(path)
+            cfg = load(path)
+        types = [c["type"] for c in cfg["checks"]]
+        self.assertEqual(["tcp", "http", "tls", "push", "agent"], types)
+        self.assertTrue(cfg["agent_token"])
+        self.assertTrue(verify_password("contraseña-larga-123", cfg["web"]["password_hash"]))
+
+
 class TestWeb(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -218,4 +243,6 @@ class TestWeb(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
 

@@ -1,5 +1,6 @@
 """Línea de órdenes de Vigía.
 
+  python3 -m vigia setup --config config.json   Asistente de configuración (preguntas sencillas)
   python3 -m vigia run --config config.json     Arranca el servicio (panel web + comprobaciones + avisos)
   python3 -m vigia demo                         Demostración con datos de ejemplo (http://127.0.0.1:8088)
   python3 -m vigia check --config config.json   Ejecuta una vez todas las comprobaciones y muestra el resultado
@@ -60,6 +61,8 @@ def main(argv=None):
     d = sub.add_parser("demo")
     d.add_argument("--dir", default="demo")
     d.add_argument("--port", type=int, default=8088)
+    s = sub.add_parser("setup")
+    s.add_argument("--config", "-c", default="config.json")
     sub.add_parser("hash-password")
     sub.add_parser("token")
     p.add_argument("--debug", action="store_true")
@@ -75,6 +78,14 @@ def main(argv=None):
         return
     if args.cmd == "token":
         print(new_token())
+        return
+    if args.cmd == "setup":
+        from .setup_wizard import run_wizard
+
+        try:
+            run_wizard(args.config)
+        except (KeyboardInterrupt, EOFError):
+            print("\nCancelado: no se ha guardado nada.")
         return
     if args.cmd == "demo":
         from .demo import DEMO_PASSWORD, create_demo, seed_history
@@ -110,4 +121,7 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
+
+
 
