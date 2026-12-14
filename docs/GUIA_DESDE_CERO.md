@@ -188,6 +188,8 @@ Si se cae el servidor donde está Vigía, se va la luz o **se corta Internet en 
 - [ ] **Telegram o ntfy** en tu móvil (o un correo al que enviar los avisos).
 
 ### Los pasos, explicados
+> 📍 **La guía detallada de cada caso** (cómo saber qué hay en el CPD, crear la VM en ESXi, Hyper-V o Proxmox, instalar Debian y llevar Vigía desde GitHub) está en [DONDE_Y_COMO_INSTALAR.md](DONDE_Y_COMO_INSTALAR.md).
+
 > Los comandos se ejecutan como **root** (en la VM: `su -` e introduces la contraseña de root que pusiste al instalar Debian).
 
 1. **Crear la VM** con Debian, 1 CPU, 1 GB de RAM y 16 GB de disco, en la red de servidores y con la IP fija. *(Si nunca lo has hecho: es como instalar Windows en un PC, pero eligiendo «Debian». Puedes pedir ayuda al proveedor del hipervisor la primera vez.)*
@@ -210,6 +212,8 @@ Si se cae el servidor donde está Vigía, se va la luz o **se corta Internet en 
 | Un servidor aparece caído pero funciona | Su cortafuegos bloquea ping o ese puerto | Usa `tcp` a un puerto que sepas que atiende |
 | El recolector no informa | Token, conexión o permisos | Ejecuta el script con `-DryRun -Verbose` en el servidor y revisa `C:\Vigia\recolector.log` |
 | «SIN DATOS» en el correo | El firewall bloquea el DNS cifrado y no hay `dig`/`nslookup` | `apt install dnsutils` en la VM |
+
+
 
 
 

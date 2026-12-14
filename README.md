@@ -46,6 +46,7 @@ curl "http://127.0.0.1:8088/api/push/demo-nas?status=ok&msg=Copia%20manual"
 
 ## Documentación
 - 🌱 [**Vigía explicado desde cero**](docs/GUIA_DESDE_CERO.md): qué es, cómo funciona, uso diario, **8 ejercicios con la demo** y puesta en marcha por fases. **Empieza por aquí.**
+- 📍 [**Dónde y cómo instalarlo, paso a paso**](docs/DONDE_Y_COMO_INSTALAR.md): averiguar qué hay en el CPD, crear la máquina virtual (ESXi, Hyper-V, Proxmox), NAS o mini PC, instalar Debian y llevar Vigía desde GitHub.
 - 📦 [**Implantarlo en el Ayuntamiento**](docs/DESPLIEGUE.md): VM, instalación, HTTPS, cortafuegos, recolector, latidos y encaje con el ENS.
 - 🔔 [**Notificaciones**](docs/NOTIFICACIONES.md): qué avisos recibirás y cómo configurar ntfy, Telegram, correo y Teams.
 
@@ -78,5 +79,6 @@ config.example.json · Dockerfile · docker-compose.yml
 | GET/POST | `/api/push/<token>?status=ok\|fail&msg=…` | Token en la URL | Latidos de tareas |
 | POST | `/api/agent/<id>` | `Authorization: Bearer <agent_token>` | Informe del recolector |
 | GET | `/api/status` | Usuario y contraseña | Estado en JSON (p. ej., para la app TIC Toolkit) |
+
 
 
