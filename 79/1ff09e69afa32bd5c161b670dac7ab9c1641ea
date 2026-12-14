@@ -1,0 +1,18 @@
+README.md
+  h_63b83745abc748 49,84
+docs/DONDE_Y_COMO_INSTALAR.md
+  h_63b83745abc748 1-163
+docs/GUIA_DESDE_CERO.md
+  h_63b83745abc748 191-192,218-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "791ff09e69afa32bd5c161b670dac7ab9c1641ea",
+  "prompts": {},
+  "humans": {
+    "h_63b83745abc748": {
+      "author": "Alejandro Escalona <42846992+AlejandroEscalona@users.noreply.github.com>"
+    }
+  }
+}
