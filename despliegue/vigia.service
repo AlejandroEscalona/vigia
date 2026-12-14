@@ -1,0 +1,26 @@
+[Unit]
+Description=Vigia - monitorizacion del Ayuntamiento
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vigia
+Group=vigia
+WorkingDirectory=/opt/vigia
+ExecStart=/usr/bin/python3 -m vigia run --config /etc/vigia/config.json
+Restart=on-failure
+RestartSec=10
+Environment=TZ=Europe/Madrid
+Environment=PYTHONUNBUFFERED=1
+# Endurecimiento del servicio
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/vigia
+ReadOnlyPaths=/etc/vigia
+
+[Install]
+WantedBy=multi-user.target
+

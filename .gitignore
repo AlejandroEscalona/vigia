@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+demo/
+data/
+*.db
+*.db-wal
+*.db-shm
+config.json
+.DS_Store
+.venv/
+

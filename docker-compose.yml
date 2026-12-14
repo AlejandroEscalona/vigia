@@ -1,0 +1,16 @@
+services:
+  vigia:
+    build: .
+    container_name: vigia
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./config.json:/etc/vigia/config.json:ro
+      - vigia-datos:/var/lib/vigia
+    # En config.json: "data_dir": "/var/lib/vigia" y "web.host": "0.0.0.0"
+    # Nota: el healthcheck asume HTTP; si activas HTTPS en Vigía, ajústalo o usa un proxy inverso.
+
+volumes:
+  vigia-datos:
+

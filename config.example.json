@@ -1,0 +1,68 @@
+{
+  "title": "Vigía · Ayuntamiento de La Zubia",
+  "data_dir": "/var/lib/vigia",
+  "history_every_min": 10,
+  "retention_days": 400,
+
+  "web": {
+    "host": "0.0.0.0",
+    "port": 8088,
+    "user": "admin",
+    "password_hash": "PEGA-AQUI-EL-RESULTADO-DE: python3 -m vigia hash-password",
+    "tls_cert": "",
+    "tls_key": "",
+    "public_url": "http://vigia.aytolazubia.local:8088"
+  },
+
+  "agent_token": "PEGA-AQUI-EL-RESULTADO-DE: python3 -m vigia token",
+
+  "notifications": {
+    "channels": [
+      { "type": "ntfy", "name": "Móvil (ntfy)", "url": "https://ntfy.sh/vigia-lazubia-CAMBIA-POR-ALGO-ALEATORIO", "min_severity": "crit", "summary": false },
+      { "type": "telegram", "name": "Telegram", "bot_token": "123456:ABC-TOKEN-DEL-BOT", "chat_id": "123456789", "min_severity": "warn", "summary": true },
+      { "type": "email", "name": "Correo Informática", "smtp_host": "smtp.aytolazubia.local", "smtp_port": 25, "starttls": false,
+        "from": "vigia@ayto-lazubia.es", "to": ["informatica@ayto-lazubia.es"], "min_severity": "warn", "summary": true },
+      { "type": "webhook", "name": "Teams · canal Informática", "format": "teams", "url": "https://URL-DEL-FLUJO-DE-TEAMS", "min_severity": "crit", "summary": false }
+    ],
+    "quiet_hours": { "start": "22:00", "end": "07:30", "allow_crit": true },
+    "weekend_quiet": false,
+    "reminder_hours_crit": 4,
+    "reminder_hours_warn": 24,
+    "daily_summary": "08:00",
+    "notify_recovery": true
+  },
+
+  "checks": [
+    { "id": "dc01-ldap", "name": "DC01 · Directorio Activo (LDAP)", "group": "Servidores", "type": "tcp", "host": "10.10.20.10", "port": 389 },
+    { "id": "dc02-ldap", "name": "DC02 · Directorio Activo (LDAP)", "group": "Servidores", "type": "tcp", "host": "10.10.20.11", "port": 389 },
+    { "id": "dc01-dns", "name": "DC01 · DNS", "group": "Servidores", "type": "tcp", "host": "10.10.20.10", "port": 53 },
+    { "id": "fs01-smb", "name": "FS01 · Carpetas compartidas", "group": "Servidores", "type": "tcp", "host": "10.10.20.20", "port": 445 },
+    { "id": "print01", "name": "PRINT01 · Servidor de impresión", "group": "Servidores", "type": "tcp", "host": "10.10.20.30", "port": 445 },
+    { "id": "glpi", "name": "GLPI (tickets)", "group": "Servicios internos", "type": "http", "url": "https://glpi.aytolazubia.local", "keyword": "GLPI" },
+
+    { "id": "internet", "name": "Salida a Internet", "group": "Red", "type": "tcp", "host": "8.8.8.8", "port": 53 },
+    { "id": "firewall", "name": "Firewall principal", "group": "Red", "type": "ping", "host": "10.10.10.1" },
+    { "id": "sede-policia", "name": "Sede Policía Local (enlace)", "group": "Red", "type": "ping", "host": "10.11.0.1" },
+    { "id": "sede-cultura", "name": "Sede Casa de la Cultura (enlace)", "group": "Red", "type": "ping", "host": "10.12.0.1" },
+
+    { "id": "sede-electronica", "name": "Sede electrónica", "group": "Servicios al ciudadano", "type": "http", "url": "https://sede.ayto-lazubia.es", "warn_ms": 4000 },
+    { "id": "web-municipal", "name": "Web municipal", "group": "Servicios al ciudadano", "type": "http", "url": "https://www.ayto-lazubia.es" },
+
+    { "id": "cert-sede", "name": "Certificado de la sede electrónica", "group": "Certificados", "type": "tls", "host": "sede.ayto-lazubia.es", "warn_days": 30, "crit_days": 10 },
+    { "id": "cert-web", "name": "Certificado de la web municipal", "group": "Certificados", "type": "tls", "host": "www.ayto-lazubia.es" },
+
+    { "id": "correo", "name": "Seguridad del correo (SPF/DMARC)", "group": "Correo", "type": "dns_mail", "domain": "ayto-lazubia.es" },
+
+    { "id": "copia-veeam", "name": "Copia nocturna de servidores (Veeam)", "group": "Copias de seguridad", "type": "push", "token": "CAMBIA-TOKEN-1", "max_age_hours": 26 },
+    { "id": "copia-nas-externa", "name": "Copia externa a otra sede", "group": "Copias de seguridad", "type": "push", "token": "CAMBIA-TOKEN-2", "max_age_hours": 30 },
+    { "id": "copia-offline", "name": "Rotación del disco desconectado (semanal)", "group": "Copias de seguridad", "type": "push", "token": "CAMBIA-TOKEN-3", "max_age_hours": 192 },
+
+    { "id": "disco-vigia", "name": "Disco del servidor Vigía", "group": "Servidores", "type": "disk", "path": "/" },
+
+    { "id": "recolector", "name": "Recolector (DC01)", "group": "Recolector", "type": "agent", "max_age_hours": 3,
+      "limits": { "max_domain_admins": 3, "patch_warn_days": 35, "patch_crit_days": 60, "disk_warn_pct": 15, "disk_crit_pct": 8,
+                  "ignore_never_expires": ["krbtgt", "svc_escaner"] } }
+  ]
+}
+
+
