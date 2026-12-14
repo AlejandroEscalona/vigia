@@ -1,0 +1,26 @@
+config.example.json
+  h_63b83745abc748 19-20,71
+docs/DESPLIEGUE.md
+  h_63b83745abc748 164-166,195
+docs/GUIA_DESDE_CERO.md
+  h_63b83745abc748 143-173,215
+tests/test_vigia.py
+  h_63b83745abc748 100-127,201,212,278-281
+vigia/config.py
+  h_63b83745abc748 42-44,141
+vigia/engine.py
+  h_63b83745abc748 8,47-66,110,280-282
+vigia/setup_wizard.py
+  h_63b83745abc748 170-172,178,205-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e8b570993bc8a3b5a53784e5a4456affc2bd19cb",
+  "prompts": {},
+  "humans": {
+    "h_63b83745abc748": {
+      "author": "Alejandro Escalona <42846992+AlejandroEscalona@users.noreply.github.com>"
+    }
+  }
+}
