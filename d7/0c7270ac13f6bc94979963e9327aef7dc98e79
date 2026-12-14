@@ -1,0 +1,22 @@
+README.md
+  h_63b83745abc748 48,54,82
+docs/GUIA_DESDE_CERO.md
+  h_63b83745abc748 1-183
+tests/test_vigia.py
+  h_63b83745abc748 162-186,247-248
+vigia/__main__.py
+  h_63b83745abc748 3,64-65,82-89,125-127
+vigia/setup_wizard.py
+  h_63b83745abc748 1-200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d70c7270ac13f6bc94979963e9327aef7dc98e79",
+  "prompts": {},
+  "humans": {
+    "h_63b83745abc748": {
+      "author": "Alejandro Escalona <42846992+AlejandroEscalona@users.noreply.github.com>"
+    }
+  }
+}
