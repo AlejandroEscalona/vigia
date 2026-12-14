@@ -39,6 +39,9 @@ DEFAULTS = {
         "public_url": "",
     },
     "agent_token": "",
+    # «¿Quién vigila al vigilante?»: Vigía llama a esta URL externa cada pocos minutos (p. ej., healthchecks.io).
+    # Si deja de llamar (Vigía caído, sin luz o sin Internet), el servicio externo te avisa.
+    "self_heartbeat": {"url": "", "every_min": 5},
     "notifications": {
         "channels": [],
         "quiet_hours": {"start": "22:00", "end": "07:30", "allow_crit": True},
@@ -134,4 +137,5 @@ def verify_password(password: str, stored: str) -> bool:
 
 def new_token() -> str:
     return secrets.token_urlsafe(24)
+
 

@@ -5,6 +5,7 @@ import hmac
 import logging
 import threading
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 
@@ -43,6 +44,26 @@ class Engine:
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
         self.async_notify = True  # en los tests se pone a False para notificar de forma síncrona
+        self._last_heartbeat = 0.0
+
+    def _self_heartbeat(self, now: float):
+        hb = self.cfg.get("self_heartbeat") or {}
+        url = hb.get("url")
+        if not url or now - self._last_heartbeat < float(hb.get("every_min", 5)) * 60:
+            return
+        self._last_heartbeat = now
+
+        def send():
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Vigia"}), timeout=15) as r:
+                    r.read(100)
+            except Exception as e:  # noqa: BLE001
+                log.warning("No se pudo enviar el latido externo de Vigía: %s", e)
+
+        if self.async_notify:
+            threading.Thread(target=send, daemon=True).start()
+        else:
+            send()
 
     def _dispatch(self, *args):
         if self.async_notify:
@@ -86,6 +107,7 @@ class Engine:
                 self._last_run[cid] = now
                 (self.eval_push if t == "push" else self.eval_agent)(c, now)
         self._daily_tasks(now)
+        self._self_heartbeat(now)
 
     def _run_async(self, c):
         try:
@@ -248,6 +270,9 @@ class Engine:
             lines = [f"{STATUS_EMOJI[s['status']]} {self.checks[cid]['name']}: {s['message']} (desde {fmt_ts(s['since'])})" for cid, s in bad]
             body = f"{len(bad)} con incidencias · {n_ok} correctas\n\n" + "\n".join(lines)
         return title, body
+
+
+
 
 
 

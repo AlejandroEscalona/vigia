@@ -97,6 +97,34 @@ class TestEngine(unittest.TestCase):
         eng.receive_push("abc", "fail", "disco lleno", now + 28 * 3600)
         self.assertIn("ERROR", store.get_state("copia")["message"])
 
+    def test_self_heartbeat(self):
+        import http.server
+
+        hits = []
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                hits.append(self.path)
+                self.send_response(200)
+                self.end_headers()
+
+            def log_message(self, *a):
+                pass
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            eng, _, _ = make_engine([])
+            eng.cfg["self_heartbeat"] = {"url": f"http://127.0.0.1:{srv.server_address[1]}/ping/abc", "every_min": 5}
+            now = local_ts(10)
+            eng._self_heartbeat(now)
+            eng._self_heartbeat(now + 60)        # demasiado pronto: no se repite
+            eng._self_heartbeat(now + 5 * 60)    # a los 5 minutos, sí
+            self.assertEqual(["/ping/abc", "/ping/abc"], hits)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
     def test_agent_report(self):
         eng, store, _ = make_engine([{"id": "rec", "name": "Recolector", "type": "agent"}])
         now = local_ts(10)
@@ -170,7 +198,7 @@ class TestWizard(unittest.TestCase):
                         "1", "DC01", "10.10.20.10", "389",
                         "3", "Sede", "https://sede.ejemplo.es", "", "s",
                         "4", "Copia nocturna", "26",
-                        "6", "0", "4", "s"])
+                        "6", "0", "4", "s", "https://hc-ping.com/ejemplo"])
         fake_input = lambda *_: next(answers)  # noqa: E731
         with tempfile.TemporaryDirectory() as d, mock.patch("builtins.input", fake_input), \
                 mock.patch("vigia.setup_wizard.getpass.getpass", fake_input), \
@@ -181,6 +209,7 @@ class TestWizard(unittest.TestCase):
         types = [c["type"] for c in cfg["checks"]]
         self.assertEqual(["tcp", "http", "tls", "push", "agent"], types)
         self.assertTrue(cfg["agent_token"])
+        self.assertEqual("https://hc-ping.com/ejemplo", cfg["self_heartbeat"]["url"])
         self.assertTrue(verify_password("contraseña-larga-123", cfg["web"]["password_hash"]))
 
 
@@ -243,6 +272,10 @@ class TestWeb(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+
 
 
 

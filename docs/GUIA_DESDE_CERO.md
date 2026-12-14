@@ -140,6 +140,37 @@ Responde a las preguntas: así crearás la configuración real del Ayuntamiento 
 
 ## 6. Ponerlo en marcha en el Ayuntamiento (sin prisa y por fases)
 
+### ¿Dónde se instala? (tiene que estar encendido 24/7)
+Un vigilante solo sirve si está despierto: Vigía debe ejecutarse en algo que **nunca se apague**. Gasta muy poco (unos 150 MB de RAM y casi nada de CPU), así que cabe en lo que ya esté siempre encendido. En enero, durante el inventario, mira qué hay y decide con esta tabla:
+
+| Si en el Ayuntamiento hay… | Instálalo en… | Coste | Valoración |
+|---|---|---|---|
+| **Un servidor de virtualización** (VMware ESXi, Hyper-V, Proxmox) con algo de RAM libre | **Una máquina virtual Debian pequeña** en él | 0 € | ⭐ **La mejor opción**: ya está en el CPD, con SAI y copias |
+| Un **NAS moderno** (Synology o QNAP con Docker / Container Manager) | Un **contenedor Docker** en el NAS | 0 € | ✅ Buena. Si el NAS es también el destino de las copias, un fallo del NAS se lleva las dos cosas |
+| Solo servidores Windows físicos, sin virtualización | Un **mini PC** dedicado (por ejemplo, Intel N100 con 8 GB y SSD) conectado al SAI | ~150–250 € (contrato menor) · consumo de luz ~10 €/año | ✅ Buena e independiente. Inventaríalo como un servidor más |
+| Nada de lo anterior y sin presupuesto | Como tarea programada en un Windows Server que ya exista (no en un controlador de dominio) | 0 € | ⚠️ Solución temporal: los reinicios por parches lo paran |
+| ¿La Diputación aloja máquinas virtuales de los municipios? | Pregúntalo en la reunión de febrero | 0 € | Puede ser una opción, pero entonces vigilarías desde fuera de la red municipal |
+
+❌ **Dónde NO instalarlo:**
+- **En tu portátil o tu PC:** se apaga, se suspende y se va contigo.
+- **En un controlador de dominio:** son servidores críticos (Tier 0) y no se les instala nada extra.
+- **En un servidor en la nube externo:** no puede ver la red interna y sacaría datos fuera.
+
+**Detalles para que no se pare nunca:**
+- En el hipervisor, marca la máquina virtual para que **arranque automáticamente** al encenderse el servidor.
+- El servicio de Vigía ya arranca solo al encender la máquina y se reinicia si falla.
+- El equipo donde esté debe estar conectado al **SAI**.
+
+### ¿Quién vigila al vigilante?
+Si se cae el servidor donde está Vigía, se va la luz o **se corta Internet en el Ayuntamiento**, Vigía no podrá avisarte. Solución gratuita en 5 minutos:
+1. Crea una cuenta gratuita en **https://healthchecks.io** y añade una comprobación: *Period* 5 minutos, *Grace* 10 minutos.
+2. Conecta tu Telegram o tu correo en *Integrations*.
+3. Copia su URL (`https://hc-ping.com/…`) y pégala en la pregunta ④ del asistente, o en `self_heartbeat.url` de `config.json`.
+4. Vigía la llamará cada 5 minutos. **Si deja de llamar, healthchecks.io te avisa** de que Vigía está caído o de que el Ayuntamiento se ha quedado sin Internet.
+
+> Además, el **resumen diario de las 8:00** es otra señal de vida: si un día no llega, algo pasa.
+
+### Por fases
 **No lo montes la primera semana.** Primero necesitas conocer la casa (Mes 1 del plan). Lo ideal es **febrero o marzo**, y por fases:
 
 | Fase | Qué vigilas | Cuándo |
@@ -179,5 +210,6 @@ Responde a las preguntas: así crearás la configuración real del Ayuntamiento 
 | Un servidor aparece caído pero funciona | Su cortafuegos bloquea ping o ese puerto | Usa `tcp` a un puerto que sepas que atiende |
 | El recolector no informa | Token, conexión o permisos | Ejecuta el script con `-DryRun -Verbose` en el servidor y revisa `C:\Vigia\recolector.log` |
 | «SIN DATOS» en el correo | El firewall bloquea el DNS cifrado y no hay `dig`/`nslookup` | `apt install dnsutils` en la VM |
+
 
 

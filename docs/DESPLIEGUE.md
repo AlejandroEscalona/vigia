@@ -161,8 +161,9 @@ ufw enable
 
 ## 8. Que Vigía también esté vigilado
 
-- `GET /health` devuelve «ok» sin necesidad de iniciar sesión. Vigílalo desde **otro sistema** (Uptime Kuma, el monitor de la Diputación o un cron en otra máquina que avise si falla).
-- Si se cae Vigía, se pierden sus avisos: por eso el **resumen diario de las 8:00** es también una señal de vida. Si un día no llega, algo pasa.
+- **Latido externo (recomendado):** configura `self_heartbeat.url` con una comprobación gratuita de **healthchecks.io** (periodo 5 min, gracia 10 min). Vigía la llama cada 5 minutos; si deja de hacerlo porque Vigía está caído, la VM apagada, no hay luz o **no hay Internet en el Ayuntamiento**, healthchecks.io te avisa por Telegram o correo.
+- `GET /health` devuelve «ok» sin necesidad de iniciar sesión, por si quieres vigilarlo también desde otro sistema interno.
+- El **resumen diario de las 8:00** es otra señal de vida: si un día no llega, algo pasa.
 
 ## 9. Mantenimiento
 
@@ -190,4 +191,5 @@ ufw enable
 | op.exp.2/3 Configuración y mantenimiento | Parches, sistemas sin soporte, cuentas inactivas y privilegiadas |
 | mp.com / mp.s | Disponibilidad de la sede y caducidad de certificados |
 | Mejora continua | **Informe trimestral** (`/informe`) para el Comité de Seguridad y Alcaldía |
+
 

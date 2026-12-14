@@ -167,11 +167,15 @@ def run_wizard(path: str):
     else:
         channels.append({"type": "console", "name": "Pantalla", "min_severity": "warn"})
     quiet = _yes("¿Silencio por la noche (22:00–07:30, salvo lo crítico)?")
+    print("\n④ ¿Quién vigila al vigilante? Si Vigía se apaga o el Ayuntamiento se queda sin Internet, no podrá avisarte.")
+    print("   Crea una comprobación gratuita en https://healthchecks.io (cada 5 min, gracia 10 min) y pega aquí su URL.")
+    heartbeat = _ask("URL de latido externo (opcional, Intro para omitir)")
 
     cfg = {
         "title": title, "data_dir": data_dir,
         "web": {"host": "0.0.0.0", "port": port, "user": "admin", "password_hash": hash_password(password), "public_url": public_url},
         "agent_token": agent_token,
+        "self_heartbeat": {"url": heartbeat, "every_min": 5},
         "notifications": {"channels": channels,
                           "quiet_hours": {"start": "22:00", "end": "07:30", "allow_crit": True} if quiet else {"start": "", "end": ""},
                           "daily_summary": "08:00"},
@@ -197,4 +201,6 @@ def run_wizard(path: str):
     print(f"     1. Probar las comprobaciones:   python3 -m vigia check --config {path}")
     print(f"     2. Probar los avisos:           python3 -m vigia test-notify --config {path}")
     print(f"     3. Arrancar:                    python3 -m vigia run --config {path}   (o: systemctl restart vigia)")
+
+
 

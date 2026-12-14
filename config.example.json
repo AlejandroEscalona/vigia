@@ -16,6 +16,8 @@
 
   "agent_token": "PEGA-AQUI-EL-RESULTADO-DE: python3 -m vigia token",
 
+  "self_heartbeat": { "url": "https://hc-ping.com/TU-UUID-DE-HEALTHCHECKS", "every_min": 5 },
+
   "notifications": {
     "channels": [
       { "type": "ntfy", "name": "Móvil (ntfy)", "url": "https://ntfy.sh/vigia-lazubia-CAMBIA-POR-ALGO-ALEATORIO", "min_severity": "crit", "summary": false },
@@ -64,5 +66,6 @@
                   "ignore_never_expires": ["krbtgt", "svc_escaner"] } }
   ]
 }
+
 
 
