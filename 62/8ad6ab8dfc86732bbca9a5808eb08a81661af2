@@ -1,0 +1,64 @@
+.gitignore
+  h_63b83745abc748 1-11
+Dockerfile
+  h_63b83745abc748 1-13
+README.md
+  h_63b83745abc748 1-79
+agente/Enviar-Latido.ps1
+  h_63b83745abc748 1-35
+agente/Registrar-TareaRecolector.ps1
+  h_63b83745abc748 1-46
+agente/Vigia-Recolector.ps1
+  h_63b83745abc748 1-236
+config.example.json
+  h_63b83745abc748 1-68
+despliegue/instalar-debian.sh
+  h_63b83745abc748 1-50
+despliegue/vigia.service
+  h_63b83745abc748 1-26
+docker-compose.yml
+  h_63b83745abc748 1-16
+docs/DESPLIEGUE.md
+  h_63b83745abc748 1-193
+docs/NOTIFICACIONES.md
+  h_63b83745abc748 1-95
+ejemplos/copia-restic.sh
+  h_63b83745abc748 1-25
+tests/test_vigia.py
+  h_63b83745abc748 1-221
+vigia/__init__.py
+  h_63b83745abc748 1-18
+vigia/__main__.py
+  h_63b83745abc748 1-113
+vigia/agent_rules.py
+  h_63b83745abc748 1-171
+vigia/checks.py
+  h_63b83745abc748 1-323
+vigia/config.py
+  h_63b83745abc748 1-137
+vigia/demo.py
+  h_63b83745abc748 1-116
+vigia/engine.py
+  h_63b83745abc748 1-257
+vigia/notify.py
+  h_63b83745abc748 1-197
+vigia/report.py
+  h_63b83745abc748 1-91
+vigia/store.py
+  h_63b83745abc748 1-139
+vigia/util.py
+  h_63b83745abc748 1-61
+vigia/web.py
+  h_63b83745abc748 1-431
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "628ad6ab8dfc86732bbca9a5808eb08a81661af2",
+  "prompts": {},
+  "humans": {
+    "h_63b83745abc748": {
+      "author": "Alejandro Escalona <42846992+AlejandroEscalona@users.noreply.github.com>"
+    }
+  }
+}
